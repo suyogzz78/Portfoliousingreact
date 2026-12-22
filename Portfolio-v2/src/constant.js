@@ -58,6 +58,7 @@ export const projects = [
       "MERN exam platform with KNN face verification, head-pose and gaze tracking, tab-switch logging and automatic session flagging for live proctoring.",
     tags: ["KNN", "Computer vision", "React", "Node.js", "MongoDB"],
     github: "https://github.com/suyogzz78/Examora-final",
+    webapp: "https://examora-six-zeta.vercel.app/",
   },
   {
     id: "tax",
