@@ -55,10 +55,10 @@ export const projects = [
     title: "Examora",
     kicker: "AI proctoring",
     description:
-      "MERN exam platform with KNN face verification, head-pose and gaze tracking, tab-switch logging and automatic session flagging for live proctoring.",
-    tags: ["KNN", "Computer vision", "React", "Node.js", "MongoDB"],
-    github: "https://github.com/suyogzz78/Examora-final",
-    webapp: "https://examora-six-zeta.vercel.app/",
+      "Exam platform with AI proctoring: ArcFace face enrollment with a head-turn liveness check, continuous identity verification, multiple-face and looking-away detection, and live admin monitoring over Socket.io.",
+    tags: ["InsightFace", "FastAPI", "React", "Node.js", "Redis", "MongoDB"],
+    github: "https://github.com/suyogzz78/EXAMORA-V2",
+    webapp: "https://examora-v2.vercel.app/",
   },
   {
     id: "tax",
