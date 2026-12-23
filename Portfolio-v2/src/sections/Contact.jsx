@@ -4,6 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SectionHead } from "../components/Chrome";
+import FooterName from "../components/FooterName";
 import { LINKS } from "../constant";
 
 const { VITE_SERVICE_ID, VITE_TEMPLATE_ID, VITE_PUBLIC_KEY } = import.meta.env;
@@ -67,7 +68,8 @@ export default function Contact() {
         </form>
       </div>
 
-      <footer className="mt-28 flex flex-col items-center justify-between gap-4 border-t border-steel/10 pt-8 font-mono text-xs uppercase tracking-widest text-steel md:flex-row">
+      <FooterName />
+      <footer className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-steel/10 pt-8 font-mono text-xs uppercase tracking-widest text-steel md:flex-row">
         <p>© {new Date().getFullYear()} Suyog Gautam</p>
         <a href="#top" className="transition hover:text-silk">Back to top ↑</a>
       </footer>
