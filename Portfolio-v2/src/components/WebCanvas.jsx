@@ -5,6 +5,38 @@ const FLY = 150; // ms for the strand to reach its target
 const MAX = 14;
 const SKIP = "a,button,input,textarea,select,label,[role=dialog],[data-noweb]";
 
+let audio;
+// Synthesized "thwip": a noise burst swept from high to low through a bandpass, plus a low thump.
+function thwip() {
+  try {
+    audio ??= new AudioContext();
+    const t = audio.currentTime, len = 0.22;
+    const buf = audio.createBuffer(1, audio.sampleRate * len, audio.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const noise = audio.createBufferSource();
+    noise.buffer = buf;
+    noise.playbackRate.value = 0.9 + Math.random() * 0.2; // slight variation per shot
+    const bp = audio.createBiquadFilter();
+    bp.type = "bandpass"; bp.Q.value = 6;
+    bp.frequency.setValueAtTime(5200, t);
+    bp.frequency.exponentialRampToValueAtTime(700, t + len);
+    const g = audio.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.5, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    noise.connect(bp).connect(g).connect(audio.destination);
+    const thump = audio.createOscillator(), tg = audio.createGain();
+    thump.frequency.setValueAtTime(160, t);
+    thump.frequency.exponentialRampToValueAtTime(50, t + 0.08);
+    tg.gain.setValueAtTime(0.25, t);
+    tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    thump.connect(tg).connect(audio.destination);
+    noise.start(t); thump.start(t);
+    noise.stop(t + len); thump.stop(t + 0.1);
+  } catch { /* no Web Audio: stay silent */ }
+}
+
 // Full-page overlay: click/tap anywhere (except controls) to fire a web strand
 // from the shooter nozzle, or from below the screen when the shooter is out of view.
 export default function WebCanvas() {
@@ -87,6 +119,7 @@ export default function WebCanvas() {
         splat: Array.from({ length: n }, () => 12 + Math.random() * 14),
       });
       if (strands.length > MAX) strands.shift();
+      thwip();
       window.dispatchEvent(new CustomEvent("webshot"));
       if (!raf) raf = requestAnimationFrame(draw);
     };

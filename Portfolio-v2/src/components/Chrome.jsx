@@ -35,7 +35,7 @@ export function Reticle() {
 
   if (!on) return null;
   return (
-    <motion.div aria-hidden style={{ x: sx, y: sy }} className="pointer-events-none fixed left-0 top-0 z-[70]">
+    <motion.div aria-hidden style={{ x: sx, y: sy }} className="pointer-events-none fixed left-0 top-0 z-[100]">
       <motion.div animate={{ scale: hot ? 1.6 : 1, rotate: hot ? 45 : 0 }} className="-ml-4 -mt-4 h-8 w-8">
         <svg viewBox="0 0 32 32" className="h-8 w-8" fill="none" stroke="#E8EEFA" strokeWidth="1.2">
           <circle cx="16" cy="16" r="9" strokeOpacity=".7" />
